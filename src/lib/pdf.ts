@@ -18,10 +18,10 @@ export async function gerarTermoPdf(o: Ordem, c: Cliente | undefined, g: Gerador
   const M = 16;
   let y = 16;
 
-  const logo = await paraDataUrl('/logo.png');
+  const logo = await paraDataUrl('/logo-completa.png');
   doc.setFillColor(11, 11, 13);
   doc.rect(0, 0, 210, 34, 'F');
-  if (logo) doc.addImage(logo, 'PNG', M, 8, 60, 18);
+  if (logo) doc.addImage(logo, 'PNG', M, 4, 58, 26);
   doc.setTextColor(242, 226, 5);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(13);
