@@ -3,6 +3,7 @@ import { useAuth } from '../lib/auth';
 import { useDados } from '../lib/dados';
 import { corFalta, diasDesde, num, pior, NOMES_SERVICO } from '../lib/format';
 import { FaixaOffline, Icone, NavInferior, Topo } from '../components/ui';
+import ProximosAgendamentos from '../components/ProximosAgendamentos';
 
 export default function Inicio() {
   const { perfil, sair, pode, dono } = useAuth();
@@ -58,6 +59,8 @@ export default function Inicio() {
             </span>
           </Link>
         ))}
+
+        <ProximosAgendamentos />
 
         <section className="pilha">
           <div className="entre"><h2>Em campo</h2><Link to="/ordens" style={{ fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>Ver todas</Link></div>

@@ -4,6 +4,7 @@ import { useDados } from '../lib/dados';
 import { calcularPeriodo } from '../lib/relatorio';
 import { data, hoje, num, numeroOS, reais } from '../lib/format';
 import { FaixaOffline, Icone, NavInferior, Topo } from '../components/ui';
+import ProximosAgendamentos from '../components/ProximosAgendamentos';
 
 export default function Painel() {
   const { sair } = useAuth();
@@ -33,6 +34,8 @@ export default function Painel() {
           <h1>Painel geral</h1>
           <p>{(() => { const m = new Date().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }); return m[0].toUpperCase() + m.slice(1); })()} · só você vê esta tela</p>
         </div>
+
+        <ProximosAgendamentos />
 
         <section style={{ background: 'var(--amarelo)', color: 'var(--fundo)', borderRadius: 20, padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
           <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1, textTransform: 'uppercase' }}>Faturado no mês</span>

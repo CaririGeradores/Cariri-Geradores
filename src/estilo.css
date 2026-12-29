@@ -121,7 +121,7 @@ input::placeholder, textarea::placeholder { color: #71717A; }
 .faixa-offline { margin: 0 20px 8px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: var(--amarelo-fundo); border: 1px solid var(--amarelo-borda); color: var(--texto); text-decoration: none; }
 .faixa-offline b { font-size: 13px; color: var(--amarelo); }
 
-.nav { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #222227; background: #0F0F12; padding: 8px 8px max(14px, env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; z-index: 10; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid #222227; background: #0F0F12; padding: 8px 8px max(14px, env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; z-index: 10; }
 .nav a { text-decoration: none; color: var(--suave); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; font-size: 11px; font-weight: 600; }
 .nav a.ativo { color: var(--amarelo); font-weight: 700; }
 
@@ -142,6 +142,24 @@ input::placeholder, textarea::placeholder { color: #71717A; }
 .assinatura canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 .assinatura .dica { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-size: 14px; font-weight: 700; color: #71717A; pointer-events: none; }
 .assinatura .linha-ass { position: absolute; left: 20px; right: 20px; bottom: 36px; height: 1px; background: var(--suave); pointer-events: none; }
+
+.mes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+.mes .sem { font-size: 11px; font-weight: 700; color: var(--suave); padding: 4px 0; }
+.mes button { position: relative; min-height: 44px; padding: 0 0 6px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--texto); font-size: 14px; font-weight: 700; cursor: pointer; }
+.mes button.hoje { border-color: var(--amarelo); color: var(--amarelo); }
+.mes button[aria-pressed="true"] { background: var(--amarelo); color: var(--fundo); }
+.mes button i { position: absolute; left: 50%; bottom: 6px; width: 6px; height: 6px; margin-left: -3px; border-radius: 3px; background: var(--amarelo); }
+.mes button i.feito { background: #71717A; }
+.mes button i.atraso { background: var(--laranja); }
+.mes button[aria-pressed="true"] i { background: var(--fundo); }
+.compromisso { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 12px; }
+.compromisso a { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; color: inherit; text-decoration: none; }
+.compromisso .texto { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.compromisso.feito .texto { text-decoration: line-through; color: var(--suave); }
+.marcar { width: 44px; height: 44px; flex: none; border: 0; background: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.marcar span { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--borda-forte); color: transparent; display: inline-flex; align-items: center; justify-content: center; }
+.marcar span svg { width: 16px; height: 16px; }
+.marcar[aria-checked="true"] span { background: var(--verde); border-color: var(--verde); color: var(--fundo); }
 
 .carregando { min-height: 60dvh; display: flex; align-items: center; justify-content: center; color: var(--suave); font-weight: 700; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

@@ -7,10 +7,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { get, set } from 'idb-keyval';
 import { supabase, BUCKET } from './supabase';
-import type { Cliente, Config, Financeiro, Gerador, Manutencao, Ordem, Visita } from './types';
+import type { Agendamento, Cliente, Config, Financeiro, Gerador, Manutencao, Ordem, Visita } from './types';
 
 export type Tabela =
-  | 'config' | 'clientes' | 'geradores' | 'ordens' | 'visitas' | 'manutencoes' | 'fotos'
+  | 'config' | 'clientes' | 'geradores' | 'ordens' | 'visitas' | 'manutencoes' | 'fotos' | 'agendamentos'
   | 'ordens_financeiro' | 'precos_geradores' | 'custos_manutencao' | 'config_financeiro';
 
 const CHAVE_PK: Partial<Record<Tabela, string>> = {
@@ -20,7 +20,7 @@ const CHAVE_PK: Partial<Record<Tabela, string>> = {
 };
 const pk = (t: Tabela) => CHAVE_PK[t] ?? 'id';
 
-const TABELAS_GERAIS: Tabela[] = ['config', 'clientes', 'geradores', 'ordens', 'visitas', 'manutencoes', 'fotos'];
+const TABELAS_GERAIS: Tabela[] = ['config', 'clientes', 'geradores', 'ordens', 'visitas', 'manutencoes', 'fotos', 'agendamentos'];
 const TABELAS_DONO: Tabela[] = ['ordens_financeiro', 'precos_geradores', 'custos_manutencao', 'config_financeiro'];
 
 type Linha = Record<string, any>;
@@ -28,6 +28,7 @@ type Linha = Record<string, any>;
 export type Operacao =
   | { tipo: 'insert' | 'upsert'; tabela: Tabela; dados: Linha }
   | { tipo: 'update'; tabela: Tabela; dados: Linha; id: string }
+  | { tipo: 'delete'; tabela: Tabela; id: string }
   | { tipo: 'upload'; path: string; arquivo: Blob };
 
 type ItemFila = { id: string; descricao: string; criado_em: string; ops: Operacao[]; feitas: number; erro?: string };
@@ -39,6 +40,7 @@ export type Banco = {
   ordens: Ordem[];
   visitas: Visita[];
   manutencoes: Manutencao[];
+  agendamentos: Agendamento[];
   fotos: { id: string; ordem_id: string | null; visita_id: string | null; gerador_id: string | null; tipo: string | null; path: string; created_at: string }[];
   ordens_financeiro: Financeiro[];
   precos_geradores: { gerador_id: string; diaria: number }[];
@@ -47,7 +49,7 @@ export type Banco = {
 };
 
 const VAZIO: Banco = {
-  config: null, clientes: [], geradores: [], ordens: [], visitas: [], manutencoes: [], fotos: [],
+  config: null, clientes: [], geradores: [], ordens: [], visitas: [], manutencoes: [], fotos: [], agendamentos: [],
   ordens_financeiro: [], precos_geradores: [], custos_manutencao: [], config_financeiro: null,
 };
 
@@ -85,6 +87,11 @@ async function executar(op: Operacao) {
     if (error) throw error;
     return;
   }
+  if (op.tipo === 'delete') {
+    const { error } = await supabase.from(op.tabela).delete().eq(pk(op.tabela), op.id);
+    if (error) throw error;
+    return;
+  }
   if (op.tipo === 'update') {
     const { error } = await supabase.from(op.tabela).update(op.dados).eq(pk(op.tabela), op.id);
     if (error) throw error;
@@ -96,6 +103,9 @@ function aplicar(db: Banco, op: Operacao): Banco {
   if (op.tipo === 'upload') return db;
   const t = op.tabela as keyof Banco;
   const atual = db[t] as any;
+  if (op.tipo === 'delete') {
+    return { ...db, [t]: (Array.isArray(atual) ? atual : []).filter((l: Linha) => l[pk(op.tabela)] !== op.id) };
+  }
   if (t === 'config' || t === 'config_financeiro') {
     return { ...db, [t]: { ...(atual || {}), ...op.dados } };
   }
@@ -169,7 +179,8 @@ export function DadosProvider({ children, dono, usuarioId }: { children: ReactNo
             break;
           }
           // erro de regra (ex.: sem permissão): guarda o motivo e segue com o resto
-          item.erro = (e as Error).message;
+          // nunca vazio: sem motivo gravado, a fila tentaria de novo sem parar
+          item.erro = (e as Error)?.message || 'O banco de dados recusou o registro.';
           f = [...f.slice(1), item];
           await gravarFila(f);
           if (f.every((x) => x.erro)) break;
@@ -205,7 +216,7 @@ export function DadosProvider({ children, dono, usuarioId }: { children: ReactNo
       const [cache, filaSalva] = await Promise.all([get(chaveCache), get(chaveFila)]);
       if (!vivo) return;
       if (filaSalva) { filaRef.current = filaSalva; setFila(filaSalva); }
-      if (cache) setDb(cache);
+      if (cache) setDb({ ...VAZIO, ...cache }); // cópia de versão antiga pode não ter as tabelas novas
       await recarregar();
       if (vivo) setCarregando(false);
       sincronizar();

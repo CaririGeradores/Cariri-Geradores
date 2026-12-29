@@ -111,6 +111,19 @@ export type Visita = {
   created_at: string;
 };
 
+export type Agendamento = {
+  id: string;
+  data: string;
+  hora: string | null;
+  descricao: string;
+  cliente_id: string | null;
+  equipe: boolean;
+  feito: boolean;
+  feito_em: string | null;
+  created_by?: string | null;
+  created_at?: string;
+};
+
 export type Manutencao = {
   id: string;
   gerador_id: string;

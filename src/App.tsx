@@ -23,6 +23,8 @@ import Relatorio from './pages/Relatorio';
 import Usuarios from './pages/Usuarios';
 import Backup from './pages/Backup';
 import Envio from './pages/Envio';
+import Agenda from './pages/Agenda';
+import AgendaForm from './pages/AgendaForm';
 
 function SoDono({ children }: { children: ReactNode }) {
   const { dono } = useAuth();
@@ -50,6 +52,9 @@ function Rotas() {
       <Route path="/clientes/:id" element={<ClienteForm />} />
       <Route path="/manutencao" element={<Manutencao />} />
       <Route path="/configuracao" element={<Configuracao />} />
+      <Route path="/agenda" element={<Agenda />} />
+      <Route path="/agenda/novo" element={<AgendaForm />} />
+      <Route path="/agenda/:id" element={<AgendaForm />} />
       <Route path="/envio" element={<Envio />} />
       <Route path="/painel" element={<SoDono><Painel /></SoDono>} />
       <Route path="/relatorio" element={<SoDono><Relatorio /></SoDono>} />

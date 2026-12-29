@@ -13,6 +13,7 @@ export const Icone = {
   ordens: <svg width="22" height="22" viewBox="0 0 24 24" {...P} aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h4" /></svg>,
   chave: <svg width="22" height="22" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>,
   grafico: <svg width="22" height="22" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>,
+  agenda: <svg width="22" height="22" viewBox="0 0 24 24" {...P} aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>,
   mais: <svg width="20" height="20" viewBox="0 0 24 24" {...P} strokeWidth={3} aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>,
   ok: <svg width="20" height="20" viewBox="0 0 24 24" {...P} strokeWidth={3} aria-hidden="true"><path d="M5 12.5 10 17l9-10" /></svg>,
   camera: <svg width="22" height="22" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>,
@@ -74,6 +75,7 @@ export function NavInferior() {
   const { pathname } = useLocation();
   const itens = [
     dono ? { to: '/painel', rotulo: 'Painel', icone: Icone.grafico } : { to: '/', rotulo: 'Início', icone: Icone.casa },
+    { to: '/agenda', rotulo: 'Agenda', icone: Icone.agenda },
     { to: '/geradores', rotulo: 'Geradores', icone: Icone.raio },
     { to: '/ordens', rotulo: 'Ordens', icone: Icone.ordens },
     { to: '/manutencao', rotulo: 'Manutenção', icone: Icone.chave },
