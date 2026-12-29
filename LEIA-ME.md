@@ -89,6 +89,13 @@ Isso também mantém o projeto ativo: o plano grátis do Supabase pausa projetos
 Além disso, o proprietário pode baixar tudo a qualquer hora em **Painel → Backup e segurança**
 (arquivo completo e planilhas), e guardar no Google Drive.
 
+## Agenda
+
+Cada um marca data, hora (opcional) e descrição, ligada a um cliente ou livre. Só quem criou vê, a
+menos que ligue "Mostrar para a equipe". O banco precisa do arquivo `supabase/agenda.sql`
+(SQL Editor → colar → Run); em instalação nova, ele já vem dentro do `schema.sql`.
+No backup por Google Apps Script, inclua `agendamentos` na lista de tabelas.
+
 ## Atualizações
 
 Qualquer mudança enviada ao GitHub vai para o ar sozinha pela Vercel. Os celulares pegam a versão nova
